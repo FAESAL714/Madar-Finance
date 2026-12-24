@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F7F9" id="meta-theme-color" />
+  <title>مدار — الإدارة المالية الذكية</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Top Header -->
+    <header class="top-bar">
+      <div class="brand-group">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <rect width="32" height="32" rx="10" fill="url(#madarGrad)"/>
+            <path d="M8 21L13.5 14.5L17.5 18L24 10.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="24" cy="10.5" r="2.2" fill="#fff"/>
+            <defs>
+              <linearGradient id="madarGrad" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#10B981"/>
+                <stop offset="1" stop-color="#047857"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title" data-i18n="appName">مدار</h1>
+          <p class="brand-sub" id="header-date"></p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn ai-btn" id="btn-open-ai" aria-label="AI Assistant" title="مساعد مدار الذكي">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 3l1.8 4.6L18.5 9l-4.7 1.4L12 15l-1.8-4.6L5.5 9l4.7-1.4L12 3z"/>
+            <path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-open-pdf-top" aria-label="Print PDF" title="طباعة تقرير PDF">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9"/>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+            <rect x="6" y="14" width="12" height="8"/>
+          </svg>
+        </button>
+        <button class="icon-btn" id="btn-toggle-theme" aria-label="Toggle theme" title="الوضع الليلي">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content" id="main-content">
+
+      <!-- TAB 1: HOME / DASHBOARD -->
+      <section class="tab-panel active" id="tab-home">
+        <div id="budget-alert" class="alert-banner hidden"></div>
+
+        <!-- Hero Card -->
+        <div class="hero-card">
+          <div class="hero-top">
+            <div>
+              <span class="hero-label" data-i18n="remainingMonth">المتبقي من ميزانية الشهر</span>
+              <div class="hero-amount" id="hero-remaining">0.00</div>
+            </div>
+            <div class="safe-pill" id="safe-status-pill">
+              <span class="dot"></span>
+              <span id="safe-status-text">وضع آمن</span>
+            </div>
+          </div>
+
+          <div class="budget-bar-wrap">
+            <div class="budget-bar-track">
+              <div class="budget-bar-fill" id="hero-budget-bar" style="width: 0%"></div>
+            </div>
+            <div class="budget-bar-meta">
+              <span id="hero-spent-label">المصروف: 0</span>
+              <span id="hero-budget-label">الميزانية: 0</span>
+            </div>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="hero-metric highlight">
+              <span class="metric-label" data-i18n="safeDaily">المصروف اليومي الآمن</span>
+              <strong class="metric-val" id="hero-safe-daily">0.00</strong>
+            </div>
+            <div class="hero-metric">
+              <span class="metric-label" data-i18n="todaySpent">صرف اليوم</span>
+              <strong class="metric-val" id="hero-today-spent">0.00</strong>
+            </div>
+            <div class="hero-metric">
+              <span class="metric-label" data-i18n="monthIncome">دخل الشهر</span>
+              <strong class="metric-val income-txt" id="hero-month-income">0.00</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Add Strip -->
+        <div class="section-header">
+          <h2 data-i18n="quickRecord">تسجيل سريع</h2>
+          <span class="hint-text" data-i18n="tapToLog">بضغطة واحدة</span>
+        </div>
+        <div class="quick-chips" id="quick-chips"></div>
+
+        <!-- Recurring Due Reminder -->
+        <div id="recurring-due-box" class="due-card hidden"></div>
+
+        <!-- Recent Transactions -->
+        <div class="section-header">
+          <h2 data-i18n="recentTransactions">أحدث العمليات</h2>
+          <div class="filter-pills">
+            <button class="pill-btn active" data-tx-filter="all" data-i18n="all">الكل</button>
+            <button class="pill-btn" data-tx-filter="expense" data-i18n="expenses">مصروف</button>
+            <button class="pill-btn" data-tx-filter="income" data-i18n="incomes">دخل</button>
+          </div>
+        </div>
+
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="search" id="tx-search" placeholder="ابحث بالاسم أو التصنيف أو الملاحظة..." data-i18n-placeholder="searchPlaceholder" />
+        </div>
+
+        <div id="tx-list" class="tx-list"></div>
+      </section>
+
+      <!-- TAB 2: REPORTS & PDF -->
+      <section class="tab-panel" id="tab-reports">
+        <div class="panel-top-row">
+          <div>
+            <h2 data-i18n="reportsTitle">التقارير والتحليلات</h2>
+            <p class="muted-sub" data-i18n="reportsSub">راقب مصاريفك واطبع تقارير PDF فخمة</p>
+          </div>
+          <button class="btn-primary sm" id="btn-open-pdf-reports">
+            <span>🖨️</span> <span data-i18n="printPdfBtn">طباعة PDF</span>
+          </button>
+        </div>
+
+        <div class="segmented-control">
+          <button class="seg-btn active" data-report-period="week" data-i18n="weekly">أسبوعي</button>
+          <button class="seg-btn" data-report-period="month" data-i18n="monthly">شهري</button>
+        </div>
+
+        <div class="period-nav">
+          <button class="icon-btn sm" id="report-prev" aria-label="Previous period">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <span id="report-period-label" class="period-title">آخر 7 أيام</span>
+          <button class="icon-btn sm" id="report-next" aria-label="Next period">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="totalExpenses">إجمالي المصاريف</span>
+            <strong class="kpi-val expense-txt" id="rep-total-exp">0.00</strong>
+            <span class="kpi-delta" id="rep-exp-delta">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="totalIncome">إجمالي الدخل</span>
+            <strong class="kpi-val income-txt" id="rep-total-inc">0.00</strong>
+            <span class="kpi-delta" id="rep-savings-rate">—</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-label" data-i18n="netBalance">الصافي</span>
+            <strong class="kpi-val" id="rep-net">0.00</strong>
+            <span class="kpi-delta" id="rep-daily-avg">—</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 data-i18n="spendingTrend">حركة المصاريف</h3>
+            <span class="card-sub" id="bar-chart-sub"></span>
+          </div>
+          <div id="bar-chart-container" class="chart-box"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3 data-i18n="categoryBreakdown">توزيع الفئات</h3>
+            <span class="card-sub" id="donut-chart-sub"></span>
+          </div>
+          <div class="donut-layout">
+            <div id="donut-chart-container" class="donut-box"></div>
+            <div id="category-breakdown-list" class="cat-legend"></div>
+          </div>
+        </div>
+
+        <div class="insight-card" id="report-insight"></div>
+      </section>
+
+      <!-- TAB 3: GOALS -->
+      <section class="tab-panel" id="tab-goals">
+        <div class="panel-top-row">
+          <div>
+            <h2 data-i18n="savingsGoals">أهداف الادخار</h2>
+            <p class="muted-sub" id="goals-summary-sub">ادخر بانتظام لتحقيق أهدافك</p>
+          </div>
+          <button class="btn-primary sm" id="btn-add-goal">
+            <span>+</span> <span data-i18n="newGoal">هدف جديد</span>
+          </button>
+        </div>
+
+        <div class="goals-hero-strip">
+          <div class="mini-stat">
+            <span data-i18n="totalSaved">إجمالي المدخرات</span>
+            <strong id="goals-total-saved">0.00</strong>
+          </div>
+          <div class="mini-stat">
+            <span data-i18n="totalTarget">إجمالي الأهداف</span>
+            <strong id="goals-total-target">0.00</strong>
+          </div>
+        </div>
+
+        <div id="goals-list" class="stack-list"></div>
+      </section>
+
+      <!-- TAB 4: DEBTS -->
+      <section class="tab-panel" id="tab-debts">
+        <div class="panel-top-row">
+          <div>
+            <h2 data-i18n="debtsTitle">دفتر الديون والقطّات</h2>
+            <p class="muted-sub" data-i18n="debtsSub">تابع ما لك وما عليك بكل وضوح</p>
+          </div>
+          <button class="btn-primary sm" id="btn-add-debt">
+            <span>+</span> <span data-i18n="addDebt">إضافة</span>
+          </button>
+        </div>
+
+        <div class="debts-summary-grid">
+          <div class="debt-sum-card receivable">
+            <span data-i18n="owedToMe">لي عند الناس</span>
+            <strong id="debt-total-in">0.00</strong>
+          </div>
+          <div class="debt-sum-card payable">
+            <span data-i18n="iOwe">عليّ للناس</span>
+            <strong id="debt-total-out">0.00</strong>
+          </div>
+        </div>
+
+        <div class="segmented-control">
+          <button class="seg-btn active" data-debt-filter="active" data-i18n="activeDebts">قيد السداد</button>
+          <button class="seg-btn" data-debt-filter="settled" data-i18n="settledDebts">تم السداد</button>
+        </div>
+
+        <div id="debts-list" class="stack-list"></div>
+      </section>
+
+      <!-- TAB 5: AI ASSISTANT -->
+      <section class="tab-panel" id="tab-ai">
+        <div class="panel-top-row">
+          <div>
+            <h2 data-i18n="aiTitle">مساعد مدار الذكي ✨</h2>
+            <p class="muted-sub" id="ai-status-sub">مستشارك المالي الشخصي بالذكاء الاصطناعي</p>
+          </div>
+          <button class="btn-outline sm" id="btn-ai-settings" data-i18n="aiKeyBtn">⚙️ مفتاح API</button>
+        </div>
+
+        <div class="ai-quick-prompts" id="ai-quick-prompts"></div>
+
+        <div id="ai-chat-box" class="ai-chat-box"></div>
+
+        <div class="ai-input-bar">
+          <input type="text" id="ai-user-input" class="form-input" placeholder="اسأل عن مصاريفك، ميزانيتك، أو خطة التوفير..." data-i18n-placeholder="aiPlaceholder" />
+          <button class="btn-primary ai-send-btn" id="btn-ai-send" aria-label="Send">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- TAB 6: SETTINGS & MORE -->
+      <section class="tab-panel" id="tab-more">
+        <h2 class="page-heading" data-i18n="settingsMore">الإعدادات والأدوات</h2>
+
+        <!-- Recurring Expenses Section -->
+        <div class="card">
+          <div class="card-head">
+            <h3 data-i18n="recurringExpenses">المصاريف الثابتة والمتكررة</h3>
+            <button class="btn-ghost sm" id="btn-add-recurring" data-i18n="add">+ إضافة</button>
+          </div>
+          <div id="recurring-list" class="compact-list"></div>
+        </div>
+
+        <!-- Preferences -->
+        <div class="card">
+          <div class="card-head">
+            <h3 data-i18n="generalSettings">التفضيلات العامة</h3>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title" data-i18n="monthlyBudget">الميزانية الشهرية</div>
+              <div class="setting-desc" data-i18n="monthlyBudgetDesc">تُستخدم لحساب المصروف اليومي الآمن والتنبيهات</div>
+            </div>
+            <button class="btn-outline sm" id="btn-edit-budget" data-i18n="edit">تعديل</button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title" data-i18n="currency">العملة</div>
+              <div class="setting-desc" data-i18n="currencyDesc">اختر عملتك المحلية أو أي عملة عالمية</div>
+            </div>
+            <select id="select-currency" class="styled-select"></select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title" data-i18n="language">اللغة / Language</div>
+              <div class="setting-desc" data-i18n="languageDesc">تبديل فوري بين العربية والإنجليزية</div>
+            </div>
+            <select id="select-language" class="styled-select">
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title" data-i18n="customCategories">التصنيفات المخصصة</div>
+              <div class="setting-desc" data-i18n="customCategoriesDesc">أضف تصنيفات تناسب نمط حياتك</div>
+            </div>
+            <button class="btn-outline sm" id="btn-manage-cats" data-i18n="manage">إدارة</button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <div class="setting-title" data-i18n="aiConfigRow">إعدادات الذكاء الاصطناعي (API)</div>
+              <div class="setting-desc" data-i18n="aiConfigDesc">ربط مفتاح Gemini أو OpenAI للتحليل الذكي</div>
+            </div>
+            <button class="btn-outline sm" id="btn-ai-settings-more" data-i18n="configure">إعداد</button>
+          </div>
+        </div>
+
+        <!-- Backup & Export -->
+        <div class="card">
+          <div class="card-head">
+            <h3 data-i18n="backupExport">الطباعة والنسخ الاحتياطي</h3>
+          </div>
+          <div class="action-grid">
+            <button class="action-tile featured" id="btn-export-pdf-more">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+              <span data-i18n="printPdfRange">طباعة تقرير PDF</span>
+            </button>
+            <button class="action-tile" id="btn-export-csv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="16" y2="17"/></svg>
+              <span data-i18n="exportExcel">تصدير Excel (CSV)</span>
+            </button>
+            <button class="action-tile" id="btn-export-json">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span data-i18n="backupJson">نسخة احتياطية</span>
+            </button>
+            <button class="action-tile" id="btn-import-json">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span data-i18n="restoreJson">استعادة نسخة</span>
+            </button>
+          </div>
+          <button class="btn-danger btn-block" id="btn-reset-data" style="margin-top:10px" data-i18n="resetAll">مسح جميع البيانات</button>
+          <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" />
+        </div>
+
+        <p class="app-footer">مدار v1.1.0 • بياناتك محفوظة محلياً على جهازك فقط</p>
+      </section>
+    </main>
+
+    <!-- Floating Action Button -->
+    <button class="fab" id="fab-add" aria-label="Add transaction">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+        <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+      </svg>
+    </button>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav" aria-label="Main navigation">
+      <button class="nav-item active" data-tab="tab-home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span data-i18n="navHome">الرئيسية</span>
+      </button>
+      <button class="nav-item" data-tab="tab-reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span data-i18n="navReports">التقارير</span>
+      </button>
+      <button class="nav-item" data-tab="tab-goals">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        <span data-i18n="navGoals">الأهداف</span>
+      </button>
+      <button class="nav-item" data-tab="tab-debts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span data-i18n="navDebts">الديون</span>
+      </button>
+      <button class="nav-item" data-tab="tab-more">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span data-i18n="navMore">المزيد</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Modal Backdrop & Bottom Sheet Container -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal-sheet" class="modal-sheet" role="dialog" aria-modal="true">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3 id="modal-title"></h3>
+        <button class="icon-btn sm" id="modal-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
